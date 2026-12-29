@@ -393,11 +393,10 @@ haste.prototype.setUser = function(user, enabled, license) {
   this.user = user;
   this.license = license || null;
   $('#nav .login').prop('hidden', !!user || !enabled);
-  $('#nav .mybins').prop('hidden', !enabled);
+  $('#nav .mybins').prop('hidden', !enabled || !user);
   $('#account').prop('hidden', !user).prop('open', false);
   if (user) {
     $('#account summary').attr('aria-label', 'Account: ' + user.name).find('span').text(user.name);
-    $('#account p').text('@' + user.username);
     this.showAvatar($('#account .avatar'), user);
   }
   if (this.doc && !this.doc.locked && !this.doc.saving && !this.editing) { this.showNewInfo(); }

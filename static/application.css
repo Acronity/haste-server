@@ -96,7 +96,9 @@ button:focus-visible {
 	box-shadow: 4px 4px 0 var(--ink);
 }
 
-#account .menu p { margin: 0 0 8px; padding: 0 16px; color: var(--muted); font-size: 14px; font-weight: 600; }
+#account .menu { min-width: 200px; }
+#nav .menu svg.fill { fill: currentColor; stroke: none; }
+#account .discord:hover { color: #8c96ff; }
 #nav .menu .nav-btn { width: 100%; padding: 8px 16px; justify-content: flex-start; }
 #nav [aria-current] { color: var(--cyan); }
 
@@ -602,6 +604,16 @@ dialog input:disabled, #settings label:has(input:disabled) { opacity: 0.6; }
 #site kbd { white-space: nowrap; }
 #site code, #site kbd { padding: 2px 7px; border-radius: 6px; background: #0d0d16; overflow-wrap: anywhere; }
 #site pre { margin: 12px 0 0; padding: 14px 18px; overflow: auto; border: 2px solid var(--ink); border-radius: 0.9rem; background: #0d0d16; }
+
+#site .dev-card { display: flex; gap: 24px; align-items: flex-start; background: linear-gradient(145deg, #1e1e30, #151520); }
+#site .dev-card img { flex: none; width: 112px; height: 112px; border: 3px solid var(--ink); border-radius: 50%; box-shadow: 4px 4px 0 var(--ink); background: #0d0d16; }
+#site .dev-card h2 { margin: 0; font-size: 26px; }
+#site .dev-card .dev-role { margin: 2px 0 0; color: var(--cyan); font-size: 15px; }
+#site .dev-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+#site .dev-tags li { margin: 0; padding: 3px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #0d0d16; font-size: 13px; }
+#site .dev-links { display: flex; flex-wrap: wrap; gap: 10px; }
+#site .dev-links a { color: #fff; text-decoration: none; }
+@media (max-width: 600px) { #site .dev-card { flex-direction: column; align-items: center; text-align: center; } #site .dev-tags, #site .dev-links { justify-content: center; } }
 
 #site .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
 #site .steps li { margin: 0; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 1rem; background: linear-gradient(145deg, #1e1e30, #151520); }

@@ -185,7 +185,7 @@ var contentSecurityPolicy = [
   'script-src \'self\' https://ajax.googleapis.com/ajax/libs/jquery/',
   'style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com',
   'font-src https://fonts.gstatic.com',
-  'img-src \'self\' https://cdn.discordapp.com',
+  'img-src \'self\' https://cdn.discordapp.com https://github.com https://avatars.githubusercontent.com',
   'connect-src \'self\'',
   'base-uri \'none\'',
   'form-action \'none\'',
