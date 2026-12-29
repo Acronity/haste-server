@@ -221,6 +221,12 @@ button:focus-visible {
 }
 
 /* who made the bin, and what can be done with it */
+.version {
+	margin: 0;
+	color: var(--muted);
+	font-size: 14px;
+	font-weight: 600;
+}
 
 #bin {
 	position: relative;
