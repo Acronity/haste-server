@@ -1,9 +1,9 @@
 {
 
   "host": "0.0.0.0",
-  "port": 7777,
+  "port": 1112,
 
-  "keyLength": 10,
+  "keyLength": 14,
 
   "maxLength": 400000,
 
@@ -33,11 +33,16 @@
   },
 
   "storage": {
-    "type": "file"
+    "type": "encrypted",
+    "path": "./data",
+    "retentionDays": 30,
+    "ipRetentionDays": 30
   },
 
   "documents": {
-    "about": "./about.md"
+    "about": "./about.md",
+    "privacy": "./privacy.md",
+    "terms": "./terms.md"
   }
 
 }

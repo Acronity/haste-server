@@ -1,12 +1,11 @@
-version: '3.0'
 services:
-  haste-server:
+  acrobin:
     build: .
-    environment:
-      - STORAGE_TYPE=memcached
-      - STORAGE_HOST=memcached
-      - STORAGE_PORT=11211
+    # created by "npm run keys"
+    env_file: .env
     ports:
       - 7777:7777
-  memcached:
-    image: memcached:latest
+    volumes:
+      - data:/usr/src/app/data
+volumes:
+  data:

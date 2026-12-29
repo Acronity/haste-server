@@ -1,3 +1,100 @@
+# AcroBin
+
+The pastebin of Acro Network, built on
+[haste-server](https://github.com/seejohnrun/haste-server) by John Crepezzi.
+What differs from haste-server is described here; its own README follows below.
+
+## Getting started
+
+Needs Node.js 20.12 or newer.
+
+1.  `npm install`
+2.  `npm run keys`, once per server
+3.  `npm start`
+
+`npm run keys` creates two things:
+
+* `.env` with the keys the server needs. **Back it up**: without
+  `ACROBIN_DATA_KEY`, every bin is lost. Keep the backup apart from backups of
+  the data folder.
+* `acrobin-private-key.pem`, which opens the IP and device records. **Move it off
+  the server.** Without it, nobody can open those records, not even with full
+  access to the server.
+
+Behind a proxy, also set `CLIENT_IP_HEADER` in `.env` (see `.env.example`).
+Otherwise all visitors share the address of the proxy, and one rate limit.
+
+## Logging in
+
+People log in with their Acro Network account, through acro-api and the website.
+AcroBin never sees passwords. To turn it on:
+
+1.  Make a key of at least 32 random characters.
+2.  In `.env` of acro-api, set `SERVICE_API_KEYS=acrobin:<key>` and
+    `SERVICE_URLS=acrobin=<address of AcroBin>`.
+3.  In `.env` of AcroBin, set `ACRO_API_KEY`, `ACRO_API_URL`, and `ACROBIN_URL`
+    (see `.env.example`).
+
+Signing out on the website also ends the AcroBin session, within 5 minutes.
+
+## Premium
+
+People with a license keep their bins, in a MariaDB database, and get the extra
+features described in [about.md](about.md). This also needs logging in.
+
+1.  Make an empty database with a user of its own, not the one of acro-api:
+
+    ```sql
+    CREATE DATABASE acrobin CHARACTER SET utf8mb4;
+    CREATE USER 'acrobin'@'localhost' IDENTIFIED BY '<password>';
+    GRANT ALL PRIVILEGES ON acrobin.* TO 'acrobin'@'localhost';
+    ```
+
+2.  Set `DB_HOST` and the other `DB_` values in `.env`.
+
+AcroBin makes its tables by itself. `max_allowed_packet` of MariaDB must be at
+least 16 MB, which is the default. Everything except owner IDs, dates, and hashes
+of the links is encrypted with `ACROBIN_DATA_KEY`. Free bins stay in the data
+folder, and keep working while the database is down.
+
+Every 5 minutes, AcroBin asks acro-api for the licenses of all owners. When it
+gets no answer, nothing changes.
+
+## Moving to another domain
+
+Point the old domain to AcroBin as well, and list it in `REDIRECT_HOSTS`. Its
+links then forward to `ACROBIN_URL`.
+
+## Storage
+
+The storage type is `encrypted`, with these options in `config.js`:
+
+* `path` - the data folder (default `./data`)
+* `retentionDays` - when bins are deleted (default 30)
+* `ipRetentionDays` - when IP addresses are deleted (default 30)
+
+The other storage types of haste-server don't keep the information AcroBin
+needs and can't be used.
+
+Bins saved by an older version are still readable. They are encrypted the first
+time someone opens them, and stay unencrypted until then.
+
+## Tests
+
+`npm test`. The premium tests only run with `TEST_DB_HOST`, `TEST_DB_PORT`,
+`TEST_DB_USER`, `TEST_DB_PASSWORD`, and `TEST_DB_DATABASE`. They **empty** that
+database, so never use a real one.
+
+## Looking up a bin
+
+To see everything recorded about a bin, for example after an abuse report, copy
+`.env` and the data folder to your own computer (for a premium bin, `DB_HOST` must
+be reachable from there) and run:
+
+`npm run inspect -- <bin key> <private key file>`
+
+---
+
 # Important announcement:
 
 ## [Soon a new version of Hastebin will be launched!](https://github.com/toptal/haste-server/issues/429)
