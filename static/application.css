@@ -97,8 +97,8 @@ button:focus-visible {
 }
 
 #account .menu { min-width: 200px; }
-#nav .menu svg.fill { fill: currentColor; stroke: none; }
-#account .discord:hover { color: #8c96ff; }
+#nav .discord svg.fill { fill: currentColor; stroke: none; }
+.discord:hover { color: #8c96ff; }
 #nav .menu .nav-btn { width: 100%; padding: 8px 16px; justify-content: flex-start; }
 #nav [aria-current] { color: var(--cyan); }
 
