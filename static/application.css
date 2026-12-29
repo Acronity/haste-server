@@ -222,10 +222,12 @@ button:focus-visible {
 
 /* who made the bin, and what can be done with it */
 .version {
+	display: block;
+	width: 100%;
 	color: var(--muted);
 	font-size: 14px;
 	font-weight: 600;
-	width: 100%; padding: 8px 16px; justify-content: flex-start;
+	text-align: center;
 }
 
 #bin {
