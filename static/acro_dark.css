@@ -1,0 +1,43 @@
+/* highlight.js theme built from the Acro Network palette */
+
+.hljs { color: #f1f1f4; }
+
+.hljs-comment,
+.hljs-quote { color: #8585a0; font-style: italic; }
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal { color: #ff5e9e; }
+
+.hljs-string,
+.hljs-regexp,
+.hljs-doctag,
+.hljs-addition { color: #5eead4; }
+
+.hljs-title,
+.hljs-section,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class { color: #38e4ff; }
+
+.hljs-attribute,
+.hljs-attr,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-class .hljs-title,
+.hljs-type { color: #ffd166; }
+
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-meta,
+.hljs-link { color: #ff9f6b; }
+
+.hljs-built_in,
+.hljs-selector-attr,
+.hljs-selector-pseudo { color: #a78bfa; }
+
+.hljs-subst { color: #f1f1f4; }
+.hljs-deletion { color: #ff7b7b; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }

@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /*
-Allow: /?okparam=
-Allow: /$
+Disallow: /raw/
+Disallow: /login
+Disallow: /bins
