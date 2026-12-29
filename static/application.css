@@ -74,15 +74,17 @@ button:focus-visible {
 		inset -1px -1px 2px rgba(0, 0, 0, 0.3);
 }
 
-/* account menu */
+/* menus in the navbar */
 
-#account { position: relative; }
-#account summary { padding: 4px 14px 4px 6px; cursor: pointer; list-style: none; }
-#account summary::-webkit-details-marker { display: none; }
+.dropdown { position: relative; }
+.dropdown summary { cursor: pointer; list-style: none; }
+.dropdown summary::-webkit-details-marker { display: none; }
+.dropdown[open] summary { color: #fff; background: rgba(255, 255, 255, 0.05); }
+#account summary { padding: 4px 14px 4px 6px; }
 #account summary span { max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
 #account .avatar { width: 34px; height: 34px; border-width: 2px; box-shadow: none; }
 
-#account .menu {
+.dropdown .menu {
 	position: absolute;
 	top: calc(100% + 10px);
 	right: 0;
@@ -95,7 +97,8 @@ button:focus-visible {
 }
 
 #account .menu p { margin: 0 0 8px; padding: 0 16px; color: var(--muted); font-size: 14px; font-weight: 600; }
-#nav .logout { width: 100%; justify-content: flex-start; }
+#nav .menu .nav-btn { width: 100%; padding: 8px 16px; justify-content: flex-start; }
+#nav [aria-current] { color: var(--cyan); }
 
 .brand {
 	display: flex;
@@ -192,7 +195,9 @@ button:focus-visible {
 }
 
 [data-tip]:hover::after,
-[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+[data-tip]:focus-visible::after,
+.fact:focus::after,
+#access:focus::after { opacity: 1; transform: translate(-50%, 0); }
 
 /* editor card */
 
@@ -219,7 +224,7 @@ button:focus-visible {
 
 #bin {
 	position: relative;
-	z-index: 1; /* tooltips sit above the text */
+	z-index: 2; /* tooltips sit above the text */
 	flex: none;
 	display: flex;
 	align-items: center;
@@ -245,6 +250,26 @@ button:focus-visible {
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
 #title { flex: 1; min-width: 0; }
+#title div { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; }
+
+#access { flex: none; display: flex; border-radius: 6px; color: #b4b4c4; }
+#access.locked { color: #ffd166; }
+
+/* these explain more, so their tooltips can have several lines */
+#access::after,
+.fact::after {
+	left: 0;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: min(280px, calc(100vw - 100px));
+	line-height: 1.4;
+	white-space: normal;
+	transform: translateY(-6px);
+}
+
+#access:hover::after, #access:focus::after,
+.fact:hover::after, .fact:focus::after { transform: none; }
+#facts:hover .fact:focus:not(:hover)::after { opacity: 0; }
 
 #name {
 	margin: 0;
@@ -261,6 +286,8 @@ button:focus-visible {
 #actions { flex: none; display: flex; align-items: center; gap: 10px; }
 
 #info {
+	position: relative;
+	z-index: 1;
 	flex: none;
 	display: flex;
 	flex-wrap: wrap;
@@ -283,6 +310,8 @@ button:focus-visible {
 	list-style: none;
 }
 
+.fact { position: relative; display: flex; align-items: center; gap: 6px; border-radius: 6px; }
+.fact svg { width: 16px; height: 16px; }
 #facts b { color: var(--text); font-weight: 700; }
 
 .clay-pill {
@@ -535,11 +564,44 @@ dialog input:disabled, #settings label:has(input:disabled) { opacity: 0.6; }
 #comments li small { color: var(--muted); }
 #comments form .clay-btn-cyan { margin-top: 10px; }
 
-/* links below the card */
+/* the pages about the site itself */
 
-footer { flex: none; margin-top: -10px; display: flex; justify-content: center; gap: 4px; }
-footer a { padding: 6px 10px; border-radius: 8px; color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; }
-footer a:hover { color: var(--cyan); }
+#site { display: block; overflow: auto; outline: none; scrollbar-color: var(--cyan) transparent; scrollbar-width: thin; }
+#site article { max-width: 860px; margin: 0 auto; padding: 40px 28px 48px; font-size: 16px; font-weight: 600; line-height: 1.65; }
+#site h1 { margin: 0; color: #fff; font: 700 40px/1.2 var(--display); }
+#site header p { margin: 12px 0 0; color: var(--muted); font-size: 18px; }
+#site small { font-size: 14px; }
+
+#site section {
+	margin-top: 24px;
+	padding: 22px 26px;
+	border: 2px solid var(--ink);
+	border-radius: 1.25rem;
+	background: rgba(255, 255, 255, 0.025);
+	box-shadow: 4px 4px 0 var(--ink), inset 1px 1px 3px rgba(255, 255, 255, 0.05);
+}
+
+#site h2 { margin: 0 0 10px; color: #fff; font: 600 22px var(--display); }
+#site section p { margin: 12px 0 0; }
+#site h2 + p { margin-top: 0; }
+#site ul { margin: 0; padding-left: 20px; }
+#site p + ul { margin-top: 10px; }
+#site li + li { margin-top: 8px; }
+#site li::marker { color: var(--cyan); }
+#site a { color: var(--cyan); overflow-wrap: anywhere; }
+#site code, #site pre, #site kbd { font: 400 14px var(--mono); }
+#site kbd { white-space: nowrap; }
+#site code, #site kbd { padding: 2px 7px; border-radius: 6px; background: #0d0d16; overflow-wrap: anywhere; }
+#site pre { margin: 12px 0 0; padding: 14px 18px; overflow: auto; border: 2px solid var(--ink); border-radius: 0.9rem; background: #0d0d16; }
+
+#site .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+#site .steps li { margin: 0; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 1rem; background: linear-gradient(145deg, #1e1e30, #151520); }
+#site .steps li::before { counter-increment: step; content: counter(step); display: block; color: var(--cyan); font: 700 24px var(--display); }
+
+#site table { width: 100%; border-collapse: collapse; }
+#site th, #site td { padding: 12px 0; border-bottom: 2px solid rgba(255, 255, 255, 0.06); text-align: left; vertical-align: top; }
+#site th { width: 34%; padding-right: 20px; color: #fff; }
+#site tr:last-child > * { border-bottom: 0; }
 
 /* messages */
 
@@ -575,27 +637,27 @@ footer a:hover { color: var(--cyan); }
 }
 
 @media (max-width: 820px) {
-	body { padding: 12px 12px 6px; gap: 14px; }
-	footer { margin-top: -8px; }
+	body { padding: 8px 8px 12px; gap: 10px; }
 	#files { padding: 6px 14px; }
-	.clay-nav { padding: 8px 14px; }
+	.clay-nav { padding: 3px 12px; }
 	.brand { gap: 8px; font-size: 18px; }
-	.brand img { width: 38px; height: 38px; }
+	.brand img { width: 34px; height: 34px; }
 	#nav { gap: 0; }
 	#nav .nav-btn { width: 44px; padding: 0; }
 	#nav .nav-btn span { display: none; }
-	#nav .logout { width: 100%; padding: 8px 16px; }
-	.clay-card { border-radius: 1.5rem; }
-	#bin { padding: 12px 14px 10px; gap: 10px; }
-	#avatar { width: 44px; height: 44px; }
-	#info { padding: 2px 14px 12px; gap: 6px 12px; font-size: 13px; }
-	#facts { flex-basis: 100%; order: 1; gap: 2px 14px; }
-	#language { margin-left: auto; }
-	#linenos { min-width: 44px; padding-left: 10px; padding-right: 10px; }
+	.clay-card { border-radius: 1.25rem; }
+	#bin { padding: 10px 12px 8px; gap: 10px; }
+	#avatar { width: 40px; height: 40px; }
+	#info { padding: 0 12px 8px; gap: 4px 12px; font-size: 13px; }
+	#info .clay-pill { padding: 0.2rem 0.7rem; font-size: 11px; }
+	#facts { gap: 2px 12px; }
+	#linenos { min-width: 36px; padding: 10px 8px 60px 10px; }
+	#box, #input { padding-top: 10px; padding-bottom: 10px; }
 	#box, #input { padding-right: 14px; }
-	/* the pages of the site itself are easier to read without scrolling sideways */
-	.page #linenos, .page #mark { display: none; }
-	.page #box { padding-left: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+	#site article { padding: 24px 14px 28px; }
+	#site h1 { font-size: 32px; }
+	#site header p { font-size: 16px; }
+	#site section { margin-top: 16px; padding: 16px; }
 	#messages { inset: auto 24px 36px auto; }
 }
 
@@ -603,10 +665,22 @@ footer a:hover { color: var(--cyan); }
 	/* the name needs the whole row, so the buttons get their own */
 	#bin { flex-wrap: wrap; }
 	#title { flex-basis: calc(100% - 60px); }
-	#actions { width: 100%; flex-wrap: wrap; }
-	#actions .clay-btn-cyan { flex: 1; }
+	#title p { margin: 0; font-size: 13px; }
+	#actions { width: 100%; gap: 6px; }
+	#actions .function { flex: 1; min-width: 0; min-height: 40px; padding: 0; border-width: 2px; border-radius: 0.8rem; }
+	#actions .link span { display: none; }
+	#actions .save { flex: 2; }
+	#counts { display: none; }
+	/* the tooltips start at the edge of the row, so they always fit */
+	.fact { position: static; }
+	.fact::after { top: calc(100% + 4px); left: 12px; }
 	/* 16px keeps iOS from zooming in when the editor gets focus */
 	#editor { font-size: 16px; }
+	#editor:has(#box:not([hidden])) { font-size: 13px; }
+	#site .steps { grid-template-columns: 1fr; }
+	#site th, #site td { display: block; width: auto; padding-right: 0; }
+	#site th { padding-bottom: 0; border: 0; }
+	#site td { padding-top: 2px; }
 }
 
 @media (max-width: 350px) {

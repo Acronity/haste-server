@@ -63,11 +63,8 @@ if (config.recompressStaticAssets) {
   }
 }
 
-// Load the documents that belong to the site itself
-var documents = {};
-for (var name in config.documents) {
-  documents[name] = fs.readFileSync(config.documents[name], 'utf8');
-}
+// The pages about the site itself
+var pages = require('./lib/pages')();
 
 // Pick up a key generator
 var pwOptions = config.keyGenerator || {};
@@ -133,7 +130,7 @@ var bins = new Bins({
   keyLength: config.keyLength,
   maxLength: config.maxLength,
   retentionDays: config.storage.retentionDays,
-  reserved: Object.keys(documents)
+  reserved: Array.from(pages.keys())
 });
 
 // Repeat a job, and never let a failure stop the server
@@ -160,7 +157,6 @@ var documentHandler = new DocumentHandler({
   bins: bins,
   accounts: accounts,
   licenses: licenses,
-  documents: documents,
   maxLength: config.maxLength
 });
 
@@ -237,6 +233,20 @@ app.use(route(function(router) {
   router.get('/bins/:id/comments', handle(documentHandler, 'handleComments'));
   router.post('/bins/:id/comments', handle(documentHandler, 'handleAddComment'));
   router.delete('/bins/:id/comments/:comment', handle(documentHandler, 'handleRemoveComment'));
+
+  // pages about the site itself, which used to be Markdown files
+  pages.forEach(function(html, name) {
+    var show = function(request, response) {
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=600' });
+      response.end(html); // Node leaves the text out for HEAD
+    };
+    router.get('/' + name, show);
+    router.head('/' + name, show);
+    router.get('/' + name + '.md', function(request, response) {
+      response.writeHead(301, { location: '/' + name });
+      response.end();
+    });
+  });
 
   // the account
   router.get('/login', handle(accountHandler, 'handleLogin'));

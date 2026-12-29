@@ -37,12 +37,6 @@
     "path": "./data",
     "retentionDays": 30,
     "ipRetentionDays": 30
-  },
-
-  "documents": {
-    "about": "./about.md",
-    "privacy": "./privacy.md",
-    "terms": "./terms.md"
   }
 
 }
