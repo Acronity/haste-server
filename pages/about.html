@@ -1,0 +1,63 @@
+<header>
+	<h1>AcroBin</h1>
+	<p>AcroBin is the Acro Network pastebin: a quick way to share code, logs, configs, or any other text with a link.</p>
+</header>
+
+<section>
+	<h2>Basic Usage</h2>
+	<ol class="steps">
+		<li>Paste or type your text.</li>
+		<li>Click "Save" (or press <kbd>Ctrl + S</kbd>).</li>
+		<li>Click "Copy Link" and send it to anyone.</li>
+	</ol>
+	<p>To make a new version of a bin, click "Duplicate &amp; Edit" (or press <kbd>Ctrl + D</kbd>) and save it again.</p>
+</section>
+
+<section>
+	<h2>Handy Extras</h2>
+	<ul>
+		<li>"Copy Text" copies the whole text.</li>
+		<li>"Just Text" opens it as plain text, without any styling.</li>
+		<li>The language is detected automatically. To choose it yourself, change the extension at the end of the link, for example <code>.js</code>, <code>.py</code>, <code>.log</code>, or <code>.txt</code>.</li>
+		<li>Click a line number to link to that line. Shift-click a second one to link to everything in between.</li>
+		<li>Server logs, such as those of Minecraft, get their own colors for warnings and errors.</li>
+		<li>AcroBin warns you before saving a text that seems to hold passwords, tokens, or IP addresses from a log, and can hide them for you. It can't recognize everything, so check it yourself too.</li>
+		<li>On our Discord server, <code>/bin</code> turns a text or file into a link.</li>
+	</ul>
+</section>
+
+<section>
+	<h2>Your Account</h2>
+	<p>Log in with your Acro Network account to keep track of your bins. "My Bins" lists them, and lets you delete them early. A bin saved while logged in shows your name and avatar. You also need to be logged in to write comments.</p>
+</section>
+
+<section>
+	<h2>AcroBin Premium</h2>
+	<p>With a license, your bins don't expire, and you can:</p>
+	<ul>
+		<li>change the text of a saved bin, with the same link</li>
+		<li>give a bin a name and a link of your choice</li>
+		<li>make a bin private, and invite people by username or email</li>
+		<li>put several files into one bin</li>
+		<li>have a bin deleted after someone else opens it once</li>
+	</ul>
+	<p>When a license ends, your bins stay as they are for up to 7 days. After that, names and custom links are reset, invitations are removed, and private bins can only be opened by you. The bins are deleted 30 days later. We email you before.</p>
+</section>
+
+<section>
+	<h2>From the Console</h2>
+	<p>Replace <code>&lt;acrobin-url&gt;</code> with the address of this site:</p>
+	<pre tabindex="0">curl --data-binary @file.txt &lt;acrobin-url&gt;/documents</pre>
+	<p>The response contains a key, like <code>{"key":"evuwatatojiruf",...}</code>. Your bin is then at <code>&lt;acrobin-url&gt;/evuwatatojiruf</code>.</p>
+</section>
+
+<section>
+	<h2>Limits</h2>
+	<p>A bin can hold up to 400,000 characters. Free bins are deleted 30 days after you save them, so keep your own copy of anything important.</p>
+</section>
+
+<section>
+	<h2>Privacy</h2>
+	<p>Public bins can be read by anyone with the link. We ask search engines not to index bins of guests. Public bins saved while logged in may show up in search results. See the <a href="privacy">Privacy Policy</a> and the <a href="terms">Terms</a>.</p>
+	<p>Bins are encrypted on our server, but we can open them. Please don't post passwords, tokens, or personal data.</p>
+</section>

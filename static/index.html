@@ -12,12 +12,12 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com"/>
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Nunito:wght@600;700&display=swap"/>
-		<link rel="stylesheet" type="text/css" href="acro_dark.css?v=4"/>
-		<link rel="stylesheet" type="text/css" href="application.css?v=4"/>
+		<link rel="stylesheet" type="text/css" href="acro_dark.css?v=5"/>
+		<link rel="stylesheet" type="text/css" href="application.css?v=5"/>
 
 		<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
 		<script type="text/javascript" src="highlight.min.js"></script>
-		<script type="text/javascript" src="application.min.js?v=4"></script>
+		<script type="text/javascript" src="application.min.js?v=5"></script>
 
 
 	</head>
@@ -38,15 +38,35 @@
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
 					<span>My Bins</span>
 				</button>
-				<a href="about.md" class="nav-btn" aria-label="About">
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-5M12 8h.01"/></svg>
-					<span>About</span>
-				</a>
+				<details id="more" class="dropdown">
+					<summary class="nav-btn" aria-label="About">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-5M12 8h.01"/></svg>
+						<span>About</span>
+					</summary>
+					<div class="menu">
+						<a href="about" class="nav-btn">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-5M12 8h.01"/></svg>
+							About
+						</a>
+						<a href="privacy" class="nav-btn">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+							Privacy
+						</a>
+						<a href="terms" class="nav-btn">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></svg>
+							Terms
+						</a>
+						<a href="credits" class="nav-btn">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+							Credits
+						</a>
+					</div>
+				</details>
 				<button type="button" class="login nav-btn" aria-label="Log in" hidden>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg>
 					<span>Log In</span>
 				</button>
-				<details id="account" hidden>
+				<details id="account" class="dropdown" hidden>
 					<summary class="nav-btn">
 						<i class="avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg></i>
 						<span></span>
@@ -63,7 +83,10 @@
 			<div id="bin">
 				<div id="avatar" class="avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg></div>
 				<div id="title">
-					<h1 id="name">New bin</h1>
+					<div>
+						<span id="access" role="img" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></span>
+						<h1 id="name">New bin</h1>
+					</div>
 					<p>by <span id="owner">Guest</span></p>
 				</div>
 				<div id="actions" role="toolbar" aria-label="Bin actions">
@@ -106,10 +129,9 @@
 				</div>
 			</div>
 			<div id="info">
-				<span id="access" class="clay-pill" title="Anyone with the link can open this bin">Public</span>
+				<span id="language" class="clay-pill"></span>
 				<ul id="facts"></ul>
 				<span id="counts"></span>
-				<span id="language" class="clay-pill"></span>
 			</div>
 			<div id="files" role="group" aria-label="Files" hidden></div>
 			<div id="reveal" hidden>
@@ -193,12 +215,6 @@
 			</form>
 			<button type="button" class="login clay-btn-cyan">Log In to Comment</button>
 		</dialog>
-
-		<footer>
-			<a href="privacy.md">Privacy</a>
-			<a href="terms.md">Terms</a>
-			<a href="about.md#L73">Open source credits</a>
-		</footer>
 
 		<ul id="messages" role="status" popover="manual"></ul>
 

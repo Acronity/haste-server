@@ -282,8 +282,8 @@ haste.prototype.updateInfo = function(label, text) {
   this.addLineNumbers(lineCount);
 };
 
-// "5 minutes ago", or the date when it's further away
-haste.prototype.formatTime = function(time) {
+// "5 minutes ago", or the date when it's further away. The short form is "5m".
+haste.prototype.formatTime = function(time, short) {
   var seconds = (Date.now() - time) / 1000;
   var future = seconds < 0;
   var units = [['day', 86400], ['hour', 3600], ['minute', 60]];
@@ -294,49 +294,59 @@ haste.prototype.formatTime = function(time) {
   for (var i = 0; i < units.length; i++) {
     var count = (future ? Math.round : Math.floor)(seconds / units[i][1]);
     if (count >= 1) {
+      if (short) { return count + units[i][0].charAt(0); }
       var text = count + ' ' + units[i][0] + (count === 1 ? '' : 's');
       return future ? 'in ' + text : text + ' ago';
     }
   }
+  if (short) { return 'now'; }
   return future ? 'in a moment' : 'just now';
 };
 
-// Show who made the bin and what is known about it.
-// Without info, it's a page of the site itself.
+haste.icons = {
+  created: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 7v5l3 2',
+  edited: 'M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z',
+  views: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  expires: 'M6 2h12M6 22h12M7 2v4l5 6 5-6V2M7 22v-4l5-6 5 6v4',
+  'public': 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10z',
+  'private': 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4'
+};
+
+// Show who made the bin and what is known about it, as icons that explain
+// themselves when they are pointed at, tapped, or read aloud
 haste.prototype.showInfo = function(name, info) {
   var _this = this;
   var $facts = $('#facts').empty();
-  var add = function(label, value, title) {
-    $('<li>').attr('title', title || null)
-      .append($('<span>').text(label + ' '), $('<b>').text(value)).appendTo($facts);
+  var add = function(icon, value, tip) {
+    var $fact = $('<span class="fact" role="img" tabindex="0"><svg viewBox="0 0 24 24"><path/></svg><b></b></span>')
+      .attr({ 'data-tip': tip, 'aria-label': tip });
+    $fact.find('path').attr('d', haste.icons[icon]);
+    $fact.find('b').text(value);
+    $('<li>').append($fact).appendTo($facts);
   };
-  var addTime = function(label, time) {
-    add(label, _this.formatTime(time), new Date(time).toLocaleString('en-US'));
+  var addTime = function(icon, label, time) {
+    add(icon, _this.formatTime(time, true),
+      label + ' ' + _this.formatTime(time) + ' (' + new Date(time).toLocaleString('en-US') + ')');
   };
   $('#name').text(name).attr('title', name);
-  var owner = info && info.owner;
-  $('#owner').text(info ? (owner ? owner.name : 'Guest') : this.appName)
+  var owner = info.owner;
+  $('#owner').text(owner ? owner.name : 'Guest')
     .attr('title', owner && owner.username ? '@' + owner.username : null);
   this.showAvatar($('#avatar'), owner);
-  var isPrivate = info && info.access === 'private';
-  $('#access').prop('hidden', !info)
-    .text((info && info.locked ? 'Locked' : isPrivate ? 'Private' : 'Public') + (info && info.burn ? ' \u00b7 Once' : ''))
-    .attr('title', info && info.locked ? 'Only you can open this bin, because the license has ended' :
-      isPrivate ? 'Only the owner and invited people can open this bin' :
-        'Anyone with the link can open this bin' + (owner && !info.burn ? ', and search engines may show it' : ''));
-  if (!info) { return; }
-  if (!info.createdAt) {
-    add('Kept for', this.can('permanent') ? 'as long as you want' : '30 days');
-    return;
+  var access = info.locked ? 'Locked: only you can open this bin, because the license has ended' :
+    info.access === 'private' ? 'Private: only the owner and invited people can open this bin' :
+      'Public: anyone with the link can open this bin' + (owner && !info.burn ? ', and search engines may show it' : '');
+  $('#access').toggleClass('locked', !!info.locked).attr({ 'data-tip': access, 'aria-label': access })
+    .find('path').attr('d', haste.icons[info.locked || info.access === 'private' ? 'private' : 'public']);
+  if (info.createdAt) {
+    addTime('created', 'Created', info.createdAt);
+    if (info.updatedAt !== info.createdAt) { addTime('edited', 'Last edited', info.updatedAt); }
+    add('views', info.views.toLocaleString('en-US'), 'Views: each visitor counts once a day');
   }
-  addTime('Created', info.createdAt);
-  add('Last edit', info.updatedAt === info.createdAt ? 'never' : this.formatTime(info.updatedAt),
-    new Date(info.updatedAt).toLocaleString('en-US'));
-  add('Views', info.views.toLocaleString('en-US'), 'Each visitor counts once a day');
-  if (this.gone) { add('Expires', 'deleted just now'); }
-  else if (info.burn) { add('Expires', 'after it is opened once'); }
-  else if (info.expiresAt) { addTime('Expires', info.expiresAt); }
-  else { add('Expires', 'never'); }
+  if (this.gone) { add('expires', 'deleted', 'This bin was deleted when you opened it'); }
+  else if (info.burn) { add('expires', 'once', 'Deleted after someone else opens it once'); }
+  else if (info.expiresAt) { addTime('expires', 'Expires', info.expiresAt); }
+  else if (!info.createdAt && !this.can('permanent')) { add('expires', '30d', 'Kept for 30 days after you save it'); }
 };
 
 // The picture of a user, or the icon in the page when there is none
@@ -356,14 +366,13 @@ haste.prototype.showAvatar = function($avatar, user) {
 
 haste.prototype.configureAccount = function() {
   var _this = this;
-  var $menu = $('#account');
-  $menu.find('.logout').click(function() { _this.logOut(); });
-  // Close the menu when something else is clicked, or with Escape
+  $('#account .logout').click(function() { _this.logOut(); });
+  // Close a menu when something else is clicked, or with Escape
   $(document).click(function(evt) {
-    if (!$(evt.target).closest('#account').length) { $menu.prop('open', false); }
+    $('.dropdown').not($(evt.target).closest('.dropdown')).prop('open', false);
   }).keydown(function(evt) {
-    if (evt.keyCode === 27 && $menu.prop('open')) {
-      $menu.prop('open', false).find('summary').focus();
+    if (evt.keyCode === 27) {
+      $('.dropdown[open]').prop('open', false).find('summary').focus();
     }
   });
 };
@@ -439,6 +448,19 @@ haste.prototype.logOut = function() {
 haste.prototype.showPage = function(name) {
   $('#paste').prop('hidden', name !== 'paste');
   $('#mybins').prop('hidden', name !== 'mybins');
+  $('#site').prop('hidden', name !== 'site');
+};
+
+// A page about the site itself, which the server put into the document
+haste.prototype.showSite = function() {
+  var $site = $('#site');
+  this.path = $site.attr('data-page');
+  this.doc = new haste_document(this);
+  this.doc.locked = true; // nothing to save or duplicate here
+  this.files = null;
+  this.info = null;
+  this.setTitle($site.attr('data-title'));
+  this.showPage('site');
 };
 
 haste.prototype.showBins = function() {
@@ -615,8 +637,6 @@ haste.prototype.configureEditor = function() {
 
 ///// showing a bin
 
-haste.pages = { about: 'About', privacy: 'Privacy Policy', terms: 'Terms of Service' };
-
 // Switch to the read-only view of a saved document
 haste.prototype.showDocument = function(ret, lang) {
   this.showPage('paste');
@@ -626,12 +646,11 @@ haste.prototype.showDocument = function(ret, lang) {
   this.editing = false;
   this.gone = false;
   this.path = this.currentPath();
-  var name = ret.info ? ret.info.name : haste.pages[ret.key] || ret.key;
-  this.setTitle(name);
+  this.setTitle(ret.info.name);
   this.$textarea.val('').prop('hidden', true);
-  this.showInfo(name, ret.info);
+  this.showInfo(ret.info.name, ret.info);
   $('#reveal').prop('hidden', !!ret.files);
-  $('#editor').prop('hidden', !ret.files).toggleClass('page', !ret.info);
+  $('#editor').prop('hidden', !ret.files);
   if (ret.files) {
     this.$box.prop('hidden', false);
     this.showFile(this.selectedFile());
@@ -760,6 +779,9 @@ haste.prototype.route = function() {
   else if (path === 'bins') {
     this.showBins();
   }
+  else if (path === $('#site').attr('data-page')) {
+    this.showSite();
+  }
   else if (path === this.path) {
     // only the lines or the file changed
     if (this.doc.locked && this.files) { this.showFile(this.selectedFile()); }
@@ -810,7 +832,7 @@ haste.prototype.newDocument = function(hideHistory) {
   this.gone = false;
   this.settings = { name: '', url: '', access: 'public', burn: false };
   $('#reveal').prop('hidden', true);
-  $('#editor').prop('hidden', false).removeClass('page');
+  $('#editor').prop('hidden', false);
   this.files = [{ name: '', data: '' }];
   this.showFile(0);
   this.$textarea.prop('hidden', false).focus();

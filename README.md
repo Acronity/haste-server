@@ -40,7 +40,7 @@ Signing out on the website also ends the AcroBin session, within 5 minutes.
 ## Premium
 
 People with a license keep their bins, in a MariaDB database, and get the extra
-features described in [about.md](about.md). This also needs logging in.
+features described in [the About page](pages/about.html). This also needs logging in.
 
 1.  Make an empty database with a user of its own, not the one of acro-api:
 
@@ -148,7 +148,6 @@ STDOUT.  Check the README there for more details and usages.
 * `maxLength` - maximum length of a paste (default 400000)
 * `staticMaxAge` - max age for static assets (86400)
 * `recompressStaticAssets` - whether or not to compile static js assets (true)
-* `documents` - static documents to serve (ex: http://hastebin.com/about.com)
   in addition to static assets.  These will never expire.
 * `storage` - storage options (see below)
 * `logging` - logging preferences
@@ -446,7 +445,6 @@ Here is a list of all the environment variables
 | RECOMPRESS_STATIC_ASSETS |       true       |                        whether or not to compile static js assets                         |
 |    KEYGENERATOR_TYPE     |     phonetic     |             Type of key generator. Acceptable values: "phonetic", or "random"             |
 |  KEYGENERATOR_KEYSPACE   |                  |                  keySpace argument is a string of acceptable characters                   |
-|        DOCUMENTS         | about=./about.md | Comma separated list of static documents to serve. ex: \n about=./about.md,home=./home.md |
 
 ### Rate limits
 

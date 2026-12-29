@@ -28,7 +28,6 @@ const {
   RATE_LIMITS_BLACKLIST_TOTAL_REQUESTS,
   RATE_LIMITS_BLACKLIST_EVERY_MILLISECONDS,
   RATE_LIMITS_BLACKLIST,
-  DOCUMENTS,
 } = process.env;
 
 const config = {
@@ -97,12 +96,6 @@ const config = {
     path: STORAGE_FILEPATH,
   },
 
-  documents: DOCUMENTS
-    ? DOCUMENTS.split(",").reduce((acc, item) => {
-        const keyAndValueArray = item.replace(/\s/g, "").split("=");
-        return { ...acc, [keyAndValueArray[0]]: keyAndValueArray[1] };
-      }, {})
-    : null,
 };
 
 console.log(JSON.stringify(config));
